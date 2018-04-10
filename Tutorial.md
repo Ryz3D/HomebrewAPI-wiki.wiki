@@ -179,4 +179,4 @@ LEFT MOUSE / RT > TOGGLE FLASHLIGHT
 
 ### Flashlight.png
 
-!(_Flashlight.png broke_)[https://i.imgur.com/9mAaCn2.png]
+!(https://i.imgur.com/9mAaCn2.png)[_Flashlight.png broke_]
