@@ -146,6 +146,8 @@ At the end, your files should look a bit like this
 ### Flashlight.lua
 
 ```lua
+local Flashlight = {}
+
 function Flashlight:Start()
   self.useKey = HBU.GetKey("UseGadget")
   --Create objects
@@ -169,12 +171,14 @@ end
 function Flashlight:OnDestroy()
   GameObject.Destroy(self.obj) --since we create an object, we don't wanna add infinite amount of objects obviously ;)
 end
+
+return Flashlight
 ```
 
 ### Flashlight.info
 
 ```lua
-LEFT MOUSE / RT > TOGGLE FLASHLIGHT
+Press your Gadget key to Toggle the flashlight!
 ```
 
 ### Flashlight.png
