@@ -2,7 +2,7 @@
 ### First Approach
 The first way of accessing Files is actually from the ``System.IO.File`` class, which you can easily find Tutorials for online by [searching 'c# file things' on google](https://www.google.de/search?q=c%23+file+things&oq=c%23+file+things).
 
-Luckily you can access almost all class in HB-Lua by just typing the name, ``Slua.CreateClass("ClassName")`` or ``Slua.GetClass("ClassName")``.
+Luckily you can access almost all classes in HB-Lua by just typing the name, ``Slua.CreateClass("ClassName")`` or ``Slua.GetClass("ClassName")``.
 
 In this case, we'll use the second one, since we can't do ``new File()`` in C# (instead you use ``File.ReadAllText("Path")``).
 
