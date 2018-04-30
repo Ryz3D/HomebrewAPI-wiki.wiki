@@ -1,8 +1,6 @@
 # Multiplayer
-### What do we need in life?
-We need a mod that adds the Face of Nicolas Cage on all the other players in HB. That's a fact.
-
-Let's get started!
+### What?
+Here I'd like to make a mod that adds the Face of Nicolas Cage on all the other players in HB, to show off how to find the [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html) of the other Players in Multiplayer.
 
 ### The base
 We are going to load a picture of Mister Cage as described [right here](../wiki/Loading-Images).
