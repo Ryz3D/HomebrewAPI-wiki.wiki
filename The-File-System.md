@@ -14,7 +14,7 @@ this should return a ``string`` object, so just plain text of what's in the File
 
 For all the functionality ``System.IO.File`` has to offer, check out [the official Documentation](https://msdn.microsoft.com/en-us/library/system.io.file.aspx).
 ### Second Approach
-Now, using the C# System stuff is useful, but there is something way way easier than that, but it's HB-specific:
+Now, using the C# System stuff is useful, but there is something way easier than that, but it's HB-specific:
 ```lua
 file2string("this is where the path goes")
 ```
