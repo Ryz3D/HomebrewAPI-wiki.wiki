@@ -2,14 +2,12 @@
 ### Intro
 If you want to make a mod that requires complex user input, a GUI Window is usually the way to go, so I'm going to cover the usage of [the Unity GUI System](https://docs.unity3d.com/ScriptReference/GUI.html).
 
-***
-
 ### Examples
-FPV:
+**FPV:**
 
 ![Example 1: FPV Mod](https://i.imgur.com/yvJzhpF.png)
 
-BuilderTools:
+**BuilderTools:**
 
 ![Example 2: BT Mod](https://i.imgur.com/N6MTNi0.png)
 
@@ -32,13 +30,15 @@ I usually make ``height``, ``width`` and ``margin`` local, then create the recta
 Next we need to setup the window through [GUILayout](https://docs.unity3d.com/ScriptReference/GUILayout.html). This is done in the ``OnGUI`` function:
 ```lua
 function ExampleGUI:OnGUI()
-  self.rect = GUILayout.Window(1807, self.rect, self.UpdateWindow, "")
+  self.rect = GUILayout.Window(1807, self.rect, self.UpdateWindow, "Example")
 end
 ```
-Where ``1807`` is the window ID. ``self.UpdateWindow`` directs to a new function we need to set up right now:
+Where ``1807`` is the window ID and ``"Example"`` is the Title of the Window. ``self.UpdateWindow`` directs to a new function we need to set up right now:
 ```lua
 function ExampleGUI.UpdateWindow(id)
   GUILayout.BeginVertical()
+  
+  GUILayout.Space(15)
   
   GUILayout.Label("Here's one label.")
   
@@ -51,7 +51,7 @@ end
 ```
 ``UpdateWindow`` manages all of the UI stuff. Also note that it's ``ExampleGUI.UpdateWindow`` instead of ``ExampleGUI:UpdateWindow``. This means that you can not use ``self.``, instead you can use ``ExampleGUI.`` to access variables declared with ``self.`` before (e.g. If you want to access ``self.rect`` you need ``ExampleGUI.rect`` instead).
 
-First UI-related thing to do is a "Begin", either ``GUILayout.BeginHorizontal()`` or ``GUILayout.BeginVertical()``. Then you can start adding elements:
+First UI-related thing to do is a "Begin", either ``GUILayout.BeginHorizontal()`` or ``GUILayout.BeginVertical()``. Now, the Elements usually start right over the title, so if you want to not cover up your title with elements, you need a spacer (``GUILayout.Space(15)``). Then you can start adding elements:
 
 ***
 
@@ -94,8 +94,7 @@ end
 
 * **Other Elements**
 
-You can find the whole list of elements [in the GUILayout Docs](https://docs.unity3d.com/ScriptReference/GUILayout.html).
-
+You can find the whole list of elements and Layouts [in the GUILayout Docs](https://docs.unity3d.com/ScriptReference/GUILayout.html).
 
 ***
 
@@ -104,27 +103,34 @@ After you are done with the Layout (In this case "Vertical", initialized by ``GU
 GUILayout.EndVertical()
 ```
 
-If you want to make a List-like Layout you can do something like this:
+If you want to make a List-like Layout you can use something like this:
 ```lua
 GUILayout.BeginVertical() --init root layout
 
 GUILayout.BeginHorizontal() --init line 1
 
---line contents
 GUILayout.Label("Text")
 GUILayout.Button("A")
 
-GUILayout.EndHorizontal()
+GUILayout.EndHorizontal() --end line 1
 
-GUILayout.BeginHorizontal() --init line 2 layout
+GUILayout.BeginHorizontal() --init line 2
 
-GUILayout.Label("Text")
-GUILayout.Button("A")
+GUILayout.Label("Line 2")
+GUILayout.Button("B")
 
-GUILayout.EndHorizontal()
+GUILayout.EndHorizontal() --end line 2
+
+GUILayout.EndVertical() --end root
 ```
 
-***
+### Result
+If we now put everything together we should see something like this:
+
+![Resulting Window](https://i.imgur.com/CsC6ctR.png)
+
+And clicking the button with the Console opened should result in something like this:
+![Console](https://i.imgur.com/iuruOxP.jpg)
 
 ### Code
 ExampleGUI.lua
@@ -145,11 +151,13 @@ end
 
 function ExampleGUI:OnGUI()
   --you can add an if-statement here to show/hide the window
-  self.rect = GUILayout.Window(1807, self.rect, self.UpdateWindow, "")
+  self.rect = GUILayout.Window(1807, self.rect, self.UpdateWindow, "GUI Example")
 end
 
 function ExampleGUI.UpdateWindow(id)
   GUILayout.BeginVertical()
+  
+  GUILayout.Space(15)
   
   GUILayout.Label("Here's one label.")
   
