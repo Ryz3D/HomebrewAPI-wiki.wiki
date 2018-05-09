@@ -5,6 +5,7 @@
   * [**Debugging**](../wiki/Debugging)
 * **Unity related**
   * [**The Unity Canvas**](../wiki/Unity-Canvas)
+  * [**The Unity GUI**](../wiki/The-Unity-GUI)
 * **Homebrew-Specific**
   * [**Finding My Vehicle**](../wiki/Finding-My-Vehicle)
   * [**Loading Images**](../wiki/Loading-Images)
